@@ -34,7 +34,10 @@ fi
 #prompt the user for a number
 echo "what bandit level are you on? "
 
-read user_num
+if ! IFS= read -r user_num || [[ ! "$user_num" =~ ^(0|[1-9][0-9]*)$ ]]; then
+   echo "Enter a Bandit level as a whole number, such as 0 or 5." >&2
+   exit 1
+fi
 
 #---------Ask for the level-------------------
 
@@ -48,8 +51,6 @@ read passwordAnswer
 if [[ "$passwordAnswer" == "y" ]]; then
 
    echo "Here is the password for Bandit level $user_num : ${level_passwords[user_num]}"
-else
-   ssh bandit$user_num@bandit.labs.overthewire.org -p 2220
 fi
 
 #---------Ask if they want the pswd-----------
