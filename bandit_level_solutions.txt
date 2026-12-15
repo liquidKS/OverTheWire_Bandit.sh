@@ -1,0 +1,57 @@
+#Over the wire
+
+#Level 5
+#The password for the next level is stored in a file somewhere under the inhere directory and has all of the following properties:
+
+human-readable
+1033 bytes in size
+not executable
+
+#solution
+find . -type f -size 1033c
+
+#Level 6
+#The password for the next level is stored somewhere on the server and has all of the following properties:
+
+owned by user bandit7
+owned by group bandit6
+33 bytes in size
+
+#solution. / finds in all directories and subdirectories
+find / -type f -user bandit7 -group bandit6 -size 33c
+
+#Level 7
+#The password for the next level is stored in the file data.txt next to the word millionth
+
+#solution.
+grep "word" "filename"
+
+#Level 8
+#The password for the next level is stored in the file data.txt and is the only line of text that occurs only once
+
+#solution. uniq removes duplicates but only when together so sort it
+sort filename.txt | uniq -u
+
+#Level 9
+#The password for the next level is stored in the file data.txt in one of the few human-readable strings, preceded by several ‘=’ characters.
+
+#solution. force grep to see ".txt" file that is a binary to be seen as an actual text file with -a. .* captures text after = 
+grep -a -o "=.*" data.txt
+
+#Level 10
+#The password for the next level is stored in the file data.txt, which contains base64 encoded data
+
+#solution. -d decodes base 64 encoded data
+base64 -d "file.txt"
+
+#Level 11
+#The password for the next level is stored in the file data.txt, where all lowercase (a-z) and uppercase (A-Z) letters have been rotated by 13 positions
+
+#solution. revert the rotation with ROT13 cipher. N-ZA-Mn-za-m loops every 13 letter
+tr 'A-Za-z' 'N-ZA-Mn-za-m' < data.txt
+
+#Level 12
+#The password for the next level is stored in the file data.txt, which is a hexdump of a file that has been repeatedly compressed.
+
+#solution. decompress it with the parameters that correspond with the type of file/compression
+use "file file_name" to find the type of file then, look for the decompression argument.
